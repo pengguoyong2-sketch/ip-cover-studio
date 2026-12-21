@@ -42,6 +42,14 @@ class Check(unittest.TestCase):
                     self.assertIn(r[4],s)
                     self.assertIn(ar,s)
             m.assert_not_called()
+    def test_paper_scene(self):
+        for opts in [("--no-ip",),("--starter-ip","creator-girl")]:
+            result=self.call("--style","S03","--prompt","山海间的灯塔",*opts)
+            for word in ("立体层叠纸雕","山海间的灯塔","纸边","投影"):
+                self.assertIn(word,result)
+            for word in ("拱门","拱洞","书房","书桌","窗景"):
+                self.assertNotIn(word,result)
+        self.assertIn("拱门书房",self.call("--style","S03","--prompt","拱门书房"))
     def test_square(self):
         self.call("--crop",self.img,"--output","a.png")
         for f in ("a.png","a-wechat-1x1.png"):

@@ -7,6 +7,7 @@
 <label>标题<input id="title" maxlength="18" value="灵感备忘录"></label>
 <label>副标题<input id="sub" maxlength="34" value="把零散的想法写成一篇文章"></label>
 <label>栏目<input id="tag" maxlength="12" value="写作笔记"></label>
+<label id="paperField">纸雕场景（可选）<input id="paperScene" maxlength="100" placeholder="留空随主题，也可填山海、城市等"></label>
 <label>画幅<select id="ratio"><option>公众号 2.35:1</option><option>小红书 3:4</option><option>正方形 1:1</option><option>横屏 16:9</option><option>竖屏 9:16</option><option>X 5:2</option><option>GitHub 2:1</option><option>播客 4:5</option></select></label>
 <label><input type="checkbox" id="safe"> 横图兼顾方卡</label>
 <label>人物<select id="role"><option>无人物</option><option>个人参考图</option><option>体验角色 · 橙衣男生</option><option>体验角色 · 绿衣女生</option></select></label><label>复制格式<select id="format"><option>网页生图提示词</option><option>Agent 调用指令</option></select></label><p>可选个人图 · 仅本地预览<input id="file" type="file" accept="image/jpeg,image/png,image/webp"><button id="clear">移除个人图</button></p>
@@ -31,12 +32,12 @@
   "用一支斜插字间的红铅笔衔接前后景"
  ],
  [
-  "浮雕卡纸微缩窗景",
-  "暖白棉纸逐层切出五道拱洞，每层边缘带毛纤维和短投影，左上漫射光。远处放小书架，近处留出纸制桌面与一株绿叶。",
+  "立体层叠纸雕",
+  "按指定场景构图，未指定时从文章主题提炼一个具体场景。用有纤维纹理的厚卡纸逐层切出前景、中景和远景，露出真实纸边厚度。柔和侧光穿过层间空隙，形成由近到远渐淡的投影，给标题留出干净的负空间。",
   "fff1d9",
   "93482e",
-  "将头发、眼镜和衣领也做成独立纸片，坐在桌后并和拱门共享阴影",
-  "用一本展开的折页书占据焦点，纸页弯曲通向拱门"
+  "将人物也做成立体纸雕，用分层纸片表现发型、服饰和配饰，让人物动作呼应场景",
+  "用与主题相关的物件或自然形态作为视觉中心，用前后错落的纸层表现纵深"
  ],
  [
   "体素工厂",
@@ -265,15 +266,16 @@ $('square').hidden=!wide;$('safe').disabled=!wide;draw(cv,current)
 if(crop&&wide){let tmp=document.createElement('canvas');tmp.width=tmp.height=h;tmp.getContext('2d').drawImage(cv,(h-w)/2,0);cv.width=h;cv.getContext('2d').drawImage(tmp,0,0)}
 $('square').textContent=crop?'返回横图':'查看方卡'
 $('status').textContent=id(current)+' · '+cv.width+' × '+cv.height
+$('paperField').hidden=current!==2
 let kRole=$('role').selectedIndex,role=['无人物','个人参考图','geek-boy 橙色夹克黑发圆眼镜','creator-girl 绿色耳机青色卫衣栗色短发'][kRole]
 $('selected').textContent=id(current)+'　'+name
 $('sample').src=pics[current];$('sample').alt=name
 $('copy').textContent=$('format').selectedIndex?'复制 Agent 指令':'复制生图提示词'
-$('prompt').value=[$('format').selectedIndex?'请使用 ip-cover-studio，按 '+id(current)+' 生成一张成品，核对汉字、人物和画幅。':'',name,scene,'底色 #'+bg+'，强调色 #'+ac,$('ratio').selectedOptions[0].textContent,wide?($('safe').checked?'重要信息放在中央40%宽度内':'左侧文字，右侧主景'):'上方标题，主体置于下方，留出底边',...['title','sub','tag'].map((key,i)=>$(key).value?['标题','副题','栏目'][i]+'「'+$(key).value+'」':''),kRole?'人物：'+role+'，以另附或已绑定的参考图为准，画面只出现一人，保留五官、发型与穿着。'+recipes[current][4]+'，使地面投影、光色、材质统一':'不出现人物。'+recipes[current][5],'不要额外文字或标志'].filter(Boolean).join('。')
+$('prompt').value=[$('format').selectedIndex?'请使用 ip-cover-studio，按 '+id(current)+' 生成一张成品，核对汉字、人物和画幅。':'',name,scene,current===2&&$('paperScene').value.trim()?'指定场景：'+$('paperScene').value.trim():'','底色 #'+bg+'，强调色 #'+ac,$('ratio').selectedOptions[0].textContent,wide?($('safe').checked?'重要信息放在中央40%宽度内':current===2?'按场景走势安排标题和主体，充分利用横幅':'左侧文字，右侧主景'):'上方标题，主体置于下方，留出底边',...['title','sub','tag'].map((key,i)=>$(key).value?['标题','副题','栏目'][i]+'「'+$(key).value+'」':''),kRole?'人物：'+role+'，以另附或已绑定的参考图为准，画面只出现一人，保留五官、发型与穿着。'+recipes[current][4]+'，使地面投影、光色、材质统一':'不出现人物。'+recipes[current][5],'不要额外文字或标志'].filter(Boolean).join('。')
 Array.from(document.querySelector('article').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
 }
 recipes.forEach(([name],n)=>{let btn=document.createElement('button'),cv=document.createElement('img');cv.src=pics[n];cv.style='width:100%;border-radius:5px';cv.alt=name;btn.append(cv,id(n)+' · '+name);btn.onclick=()=>{current=n;crop=false;render();$('selected').scrollIntoView({block:'center'})};document.querySelector('article').append(btn)})
-for(let key of ['title','sub','tag','ratio','safe','role','format'])$(key).oninput=()=>{crop=false;render()}
+for(let key of ['title','sub','tag','paperScene','ratio','safe','role','format'])$(key).oninput=()=>{crop=false;render()}
 $('square').onclick=()=>{crop=!crop;render()}
 $('clear').onclick=()=>{serial++;portrait=null;$('role').selectedIndex=0;$('file').value='';render()}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let seq=++serial;try{let img=await createImageBitmap(f,{imageOrientation:'from-image'});if(seq===serial){portrait=img;$('role').selectedIndex=1;render()}}catch{$('status').textContent='请换用有效的 PNG 或 JPEG'}}
