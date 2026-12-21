@@ -1,25 +1,36 @@
-# IP Cover Studio · 图书读者版
+# IP Cover Studio · 第 6.2 节读者版
 
-**[下载第 6.2 节练习包（ZIP）](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/releases/download/v1.0.0/ip-cover-studio.zip)**　·　[备用下载](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/archive/refs/heads/main.zip)
+**[下载完整安装包](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/releases/download/v1.1.0/ip-cover-studio.zip)**　·　[备用 ZIP](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/archive/refs/heads/main.zip)
 
-## 先做一张封面
+解压后打开 **gallery.html**。不用登录就能比较 26 张 AI 样图，选方向、改文案、复制网页提示词或 Agent 指令。在支持 SKILL.md 的客户端导入整个 ip-cover-studio 文件夹即可练习。不同版本不要同名同时启用。
 
-1. 解压后双击 `gallery.html`，用新版 Chrome 或 Edge 打开。无需登录，也无需填写密钥。
-2. 输入文章标题，试选 S02 白底巨字和 S03 纸雕拱廊。勾选「横图兼顾方卡」，点击「查看方卡」检查裁切。预览方卡时保存的是正方形 PNG，返回横图可保存完整横幅。
-3. 选中 S03，切到「小红书 3:4」，看标题和主景怎样重新排列。点击「保存 PNG」导出排版稿。读者版用几何图形示意构图，26 个方向各有提示词，部分共用图形骨架。
-4. 想要精细插画时，点击「复制生图提示词」，粘贴到你使用的生图工具。个人图在本页只做本地圆形预览，不会自动随提示词传出。需要角色融合时，自行附上有权使用的参考图。检查用字、面部特征与裁切后再发布。
+## 跟书做一遍
 
-## 跟书做 Agent 练习
+1. **检查。** 请客户端“使用 ip-cover-studio，检查我的图片参考、生图和本地裁切能力，告诉我哪些可以直接用”。如果暂时不能生图，可以先在画廊试选款。
+2. **选人。** 可以沿用前一节的个人参考图，或从 assets 中选一位体验角色。在线生图时要另附图片。浏览器选择的本地文件不会自动上传，复制指令只会复制文字。为他人制作封面前先确认素材授权。
+3. **对照。** “为《把每周的读书笔记变成文章》拟一个短标题、一条补充说明和一个栏目名。按 S02 白底巨字和 S03 纸雕各做一张 2.35:1 横图。人物避开汉字的主笔画。”在微信分享时要保留核心内容，可加一句“同时检查中心方卡”。
+4. **重排。** “保留 S03 这张的文案和角色，改为 3:4，标题移到上方，拱门书房放在下方。”查看实际结果，检查人脸、文字和裁切。
 
-将解压后的整个文件夹交给支持 SKILL.md 的客户端，按其本地技能导入方式安装，保持 SKILL.md 和 gallery.html 在同一级。技能名为 `ip-cover-studio`。同名版本请分开使用。不能安装技能也能使用上面的离线练习。
+画廊静态样图展示风格。下拉展开的简易排版稿只示意文字位置和方形裁切。实际成片由所选生图模型制作，无法保证复现书中界面、用时或原图。
 
-- **检查**　使用 ip-cover-studio，检查能否读取 26 个方向、使用参考图和生成图片。不能出图就给我提示词。
-- **角色**　使用我指定的参考图作为本项目默认角色，缺少文件权限时只在当前对话里使用。也可以直接要求无人物。
-- **对照**　为《周末整理一周的读书笔记》拟一个短标题和副标题，加上栏目名，分别按 S02 和 S03 做公众号横图。
-- **重排**　沿用 S03 的文案和配色，重新设计为 3:4，上方安排文字，下方放主景。
+## 命令行工具
 
-这是配合书中方法的独立练习版，页面、配方名称和实际输出会与书中截图有差异。没有内置示例人物、独立生图后端或自动安装脚本。文件绑定、生图、图片检查及裁切能力取决于客户端和所用模型。未在 WorkBuddy 真机验证。不要将私人照片或配置提交至公开仓库。
+推荐 Python 3.9 或更高版本。在解压目录里运行。取色、网络生图后的处理和本地裁切需 Pillow，可用 python3 -m pip install Pillow 安装。
 
-## 许可
+```sh
+python3 scripts/generate_image.py --doctor
+python3 scripts/generate_image.py --init --ref "我的角色.png" --creator-name "我的笔名"
+python3 scripts/generate_image.py --prompt-only --style S03 --starter-ip geek-boy --prompt "周末读书" --safe
+python3 scripts/generate_image.py --style S02 --no-ip --prompt "写作日记" --ar 3:4
+python3 scripts/generate_image.py --crop "横图.png" --output "完成稿.png" --ar 2.35:1
+python3 -B tests/check.py
+```
 
-本版程序、说明和配方由 AI 辅助编写，按 [MIT](LICENSE) 许可。分发副本或实质部分时保留版权及许可声明。个人上传素材、第三方服务及生成内容的权利另行判断。
+- 绑定将图片复制到个人主目录的 .ip-cover-studio-reader，指定 --project 改存当前目录并优先读取。旧图片不会自动删除。想解绑可自行移走该配置目录。请勿分享个人配置。--ref 可重复传给单次生成，--starter-ip 可用 geek-boy 或 creator-girl。--no-ip 忽略档案。切换旧版本后要重新绑定。
+- 默认离线。--crop-focus 从 0 到 1 指定裁切起点方向至末端的焦点，默认居中。输出旁保留原图，公众号图另存方形预览，使用 --no-wechat-square 可关闭。输出文件不能重名。
+- **可选付费接口。** 仅在已设置可信服务的环境变量时使用。显式追加 --generate --provider OPENAI、GEMINI 或 ARK 会将提示词与选中的图片（包括默认绑定图）发送到对应服务。各自需要同名前缀的 _API_KEY 和 _IMAGE_MODEL 环境变量。可选 _BASE_URL 含版本路径，Ark 必填且必须支持 OpenAI Images 兼容的 b64_json 格式。Gemini 需要支持 generateContent 的图像模型。不要将密钥写入项目或发给他人。不同模型支持的尺寸、参考图数量及收费不同。无自动跨服务重试。
+- 自检不检查余额。接口分支通过模拟响应测试，尚未进行真实付费调用或 WorkBuddy 端到端测试。遇到失败先核对服务返回的状态、权限和模型支持情况。
+
+## 授权和来源
+
+程序、文档与配方由 AI 辅助编写，按 [MIT](LICENSE) 许可。26 幅样图和两张体验角色图由 AI 为本版生成，适用范围见 [素材许可](LICENSE-ASSETS)。用户图片和生图服务输出需另行确认权利及发布要求。项目与所提及的平台无官方合作关系。
