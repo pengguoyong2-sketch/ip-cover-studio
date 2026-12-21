@@ -1,17 +1,28 @@
-# IP Cover Studio · 第 6.2 节读者版
+# IP Cover Studio
 
-**[下载完整安装包](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/releases/download/v1.1.0/ip-cover-studio.zip)**　·　[备用 ZIP](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/archive/refs/heads/main.zip)
+**用自己的形象、两套内置角色或纯文字与物件，设计公众号、小红书和视频封面。**
 
-解压后打开 **gallery.html**。不用登录就能比较 26 张 AI 样图，选方向、改文案、复制网页提示词或 Agent 指令。在支持 SKILL.md 的客户端导入整个 ip-cover-studio 文件夹即可练习。不同版本不要同名同时启用。
+任何人都可以免费下载。离线工作台提供 26 款风格和 8 种画幅，可以直接复制提示词，也可以把整个技能交给 AI 客户端使用。生成插画需要生图服务，费用取决于所选服务。
 
-## 跟书做一遍
+<p>
+  <img width="49%" src="docs/S02.webp" alt="S02 白底巨字">
+  <img width="49%" src="docs/S03.webp" alt="S03 层叠纸雕">
+  <img width="49%" src="docs/S23.webp" alt="S23 宣纸山水">
+  <img width="49%" src="docs/S26.webp" alt="S26 深色应用视窗">
+</p>
+
+**[下载完整安装包](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/releases/latest/download/ip-cover-studio.zip)**　·　[备用 ZIP](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/archive/refs/heads/main.zip)
+
+解压后打开 **gallery.html**。不用登录就能比较 26 张 AI 样图，选方向、改文案、复制网页提示词或 Agent 指令。在支持 SKILL.md 的客户端导入整个 ip-cover-studio 文件夹即可使用。不同版本不要同名同时启用。
+
+## 制作第一张封面
 
 1. **检查。** 请客户端“使用 ip-cover-studio，检查我的图片参考、生图和本地裁切能力，告诉我哪些可以直接用”。如果暂时不能生图，可以先在画廊试选款。
-2. **选人。** 可以沿用前一节的个人参考图，或从 assets 中选一位体验角色。在线生图时要另附图片。浏览器选择的本地文件不会自动上传，复制指令只会复制文字。为他人制作封面前先确认素材授权。
+2. **选人。** 可以使用自己的照片或角色三视图，或从 assets 中选一位体验角色。在线生图时要另附图片。浏览器选择的本地文件不会自动上传，复制指令只会复制文字。为他人制作封面前先确认素材授权。
 3. **对照。** “为《把每周的读书笔记变成文章》拟一个短标题、一条补充说明和一个栏目名。按 S02 白底巨字和 S03 纸雕各做一张 2.35:1 横图。人物避开汉字的主笔画。”在微信分享时要保留核心内容，可加一句“同时检查中心方卡”。
 4. **重排。** “保留 S03 这张的文案和角色，改为 3:4，标题移到上方，拱门书房放在下方。”查看实际结果，检查人脸、文字和裁切。
 
-画廊静态样图展示风格。下拉展开的简易排版稿只示意文字位置和方形裁切。实际成片由所选生图模型制作，无法保证复现书中界面、用时或原图。
+画廊静态样图展示风格。下拉展开的简易排版稿只示意文字位置和方形裁切。实际成片由所选生图模型制作，细节和文字准确度取决于模型，请在发布前检查。
 
 ## 命令行工具
 

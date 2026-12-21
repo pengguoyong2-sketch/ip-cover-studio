@@ -1,4 +1,4 @@
-"""Reader edition. Offline by default. Pass --generate for a network request."""
+"""IP Cover Studio. Offline by default. Pass --generate for a network request."""
 import argparse, base64, io, json, os, re, secrets, shutil, sys
 from fractions import Fraction
 from pathlib import Path
@@ -147,7 +147,7 @@ def main():
     src.add_argument("--ref",type=Path,action="append")
     src.add_argument("--no-ip",action="store_true")
     src.add_argument("--starter-ip",choices=START)
-    ap.add_argument("--creator-name",default="读者")
+    ap.add_argument("--creator-name",default="创作者")
     ap.add_argument("--project",action="store_true")
     ap.add_argument("--ar",choices=RATIOS,default=RATIOS[0])
     ap.add_argument("--output",type=Path,default=Path("output/cover.png"))
