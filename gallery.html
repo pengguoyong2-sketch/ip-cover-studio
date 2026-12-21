@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>封面练习室 · IP Cover Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1360px;background:#f7f6f0;color:#182f30;font:15px/1.6 system-ui;padding:24px 4%}header,main,nav{display:flex;gap:22px;align-items:center}header{justify-content:space-between;border-bottom:1px solid #b7c0b9;padding-bottom:16px}b{letter-spacing:2px}main{margin:26px 0;align-items:stretch}aside{width:290px}section{flex:1;min-width:0}input,textarea,button,select{font:inherit;padding:9px;border:1px solid #c7ccc4;border-radius:8px;background:white;color:inherit;max-width:100%}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin:3px 0 10px}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#076958;box-shadow:0 0 0 2px #076958}nav{gap:10px;flex-wrap:wrap;margin:12px 0}nav button:first-child{background:#125c50;color:white}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}canvas{width:100%;display:block;margin-bottom:6px}#view{background:#e5e8df;display:grid;place-items:center;padding:22px;border-radius:12px}#cover{max-height:52vh;width:auto;max-width:100%;height:auto;margin:0}small{color:#53695f}h2{margin:12px 0}textarea{height:110px}article button{text-align:left} @media(max-width:760px){main{display:block}aside{width:auto}header{font-size:12px}#view{padding:8px}}
+</style>
+<header><b>IP COVER STUDIO</b><span>读者练习室　/　06.2</span></header>
+<main><aside><h2>写下封面文案</h2>
+<label>标题<input id="title" maxlength="18" value="灵感备忘录"></label>
+<label>副标题<input id="sub" maxlength="34" value="把零散的想法写成一篇文章"></label>
+<label>栏目<input id="tag" maxlength="12" value="写作笔记"></label>
+<label>画幅<select id="ratio"><option>公众号 2.35:1</option><option>小红书 3:4</option><option>正方形 1:1</option><option>横屏 16:9</option><option>竖屏 9:16</option></select></label>
+<label><input type="checkbox" id="safe"> 横图兼顾方卡</label>
+<p>可选个人图 · 仅本地预览<input id="file" type="file" accept="image/jpeg,image/png,image/webp"><button id="clear">移除个人图</button></p>
+<small>下方选款。排版稿可离线导出。精细插画请复制提示词到生图工具，有人物时另附授权参考图。</small></aside>
+<section><div id="view"><canvas id="cover"></canvas></div><nav><button id="save">保存 PNG</button><button id="square">查看方卡</button><button id="copy">复制生图提示词</button><span id="status" role="status"></span></nav><textarea id="prompt" aria-label="提示词" readonly></textarea></section></main>
+<h2>26 个创作方向</h2><article></article>
+<script type="application/json" id="recipes">[
+["日出航线","浅橙天际线下，一条航线从主题物件旁绕向太阳","fff0df","db5623"],
+["白底巨字","厚重黑字横跨白色画布，朱红物件从字间穿过，保全笔画","fffef9","d93324"],
+["纸雕拱廊","多层奶油纸拱门逐层收窄，在侧光里投下短影，拱内安排纸制主题物件","fcf0db","ae582d"],
+["夜间车票","在长条车票上安排票孔、座号和行程虚线","172e43","f5c14e"],
+["标本抽屉","木色分格抽屉里陈列一组有顺序的小物","f7efce","1c6e57"],
+["一枚键帽","低机位看一颗巨型快捷键，办公用具缩成小道具","e9effa","3258aa"],
+["山间等高线","不规则等高线围出一个空白湖心","153c35","b4df85"],
+["留白几何","一颗球与两块切面形成平衡，留出大块空白","f4f3ef","326ac0"],
+["雨后霓虹","城市雨夜，一块发光路牌映在湿地上","171836","fc78b5"],
+["圆形取景器","用圆形窗口截取物件细节，旁边只留一条细标线","f6e5da","873e62"],
+["格纸推演","蓝色方格纸上用白色粉笔画出推理步骤","16396a","b2e8ff"],
+["旅行邮印","叠放两枚虚构邮票，以弧形邮戳串起主题","fdf4da","9c4028"],
+["单色看板","用单色深浅切分信息卡片，突出一个核心结论","e3f2ef","10665e"],
+["果色唱片","同心沟槽环绕小圆标，唱片半露在封套外","fee3ca","da3861"],
+["橙黑斜切","财经版面以橙色斜线划分深色标题区和走势区","1c2129","ff913c"],
+["红幕夜读","暗红背景里，一盏屏幕光照亮桌前剪影","341319","ff7064"],
+["潮汐刻度","蓝绿波纹沿水平刻度缓慢抬升","e1f1f4","086682"],
+["灯塔光束","雾中两束光在读者视线交点照亮主题","18243a","f2db9e"],
+["旧报书签","米灰报纸留出宽页边，一枚长书签压住纸面","eee9dd","694d31"],
+["拼色积木","几何模块按先后关系搭成三级台阶","f0edff","6340b8"],
+["露营星图","午夜蓝星图，几个星点连成主题轮廓","101d35","8dcfef"],
+["花园剪影","大叶片从边缘向内探，形成自然边框","e7efd6","387448"],
+["双色沙漏","透明沙漏中两种色沙交汇在细颈处","f9e4e9","aa325d"],
+["午后书桌","日光斜穿百叶窗，照在木桌与展开的笔记本上","ffe9c7","a04c26"],
+["白边贴纸","用宽白轮廓包住主题物件，像贴在行李箱上的贴纸","cee9ed","16629a"],
+["暗色浮窗","深色空间里浮起两层虚构软件界面，只点亮关键操作区","101c2d","65d4cc"]
+]</script>
+<script>
+const $=id=>document.getElementById(id), recipes=JSON.parse($('recipes').textContent),sizes=[[1880,800],[1200,1600],[1200,1200],[1600,900],[900,1600]],id=n=>'S'+String(n+1).padStart(2,'0')
+let current=2,portrait=null,crop=false,serial=0
+function draw(canvas,n,mini=false){
+let [name,scene,bg,accent]=recipes[n],dark=parseInt(bg.slice(0,2),16)<100,ink=dark?'#fffaf1':'#172124',a='#'+accent
+let [w,h]=sizes[mini?0:$('ratio').selectedIndex],v=w<=h,s=!mini&&$('safe').checked&&w>h
+canvas.width=mini?470:w;canvas.height=mini?200:h
+let c=canvas.getContext('2d'); c.scale(canvas.width/w,canvas.height/h)
+function box(x,y,W,H,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,W,H,r);c.fill()}
+function disk(x,y,r,f){box(x-r,y-r,2*r,2*r,r,f)}
+function text(t,x,y,size,width,f,weight=800){c.fillStyle=f;c.font=weight+' '+size+'px system-ui';c.textBaseline='middle';c.fillText(t,x,y,width)}
+box(0,0,w,h,0,'#'+bg)
+let unit=v?Math.min(w*.7,h*.48):s?h*.45:h*.78,x=v?w*.50:s?w*.5:w*.77,y=v?h*.692:s?h*.71:h*.5
+c.save();c.translate(x,y);c.scale(unit/600,unit/600)
+let paper='#'+bg
+if(n===2){for(let j=0;j<5;j++){let r=264-j*38;c.shadowColor='#65321466';c.shadowBlur=unit*.022;c.shadowOffsetY=unit*.014;box(-r,210-2*r,r*2,r*2+45,[r,r,8,8],['#fffaf0','#eedbbb','#d7ac7e','#ad6646','#744937'][j])}c.shadowColor='transparent';disk(0,32,51,'#fbdf9d');box(-137,166,274,22,8,paper);box(-94,128,117,35,6,'#dda785')}
+else if(n===1){disk(0,0,242,a);c.rotate(-.23);box(-185,-165,370,330,22,ink);text('Aa',-153,0,221,305,paper)}
+else{
+ c.rotate((n%5-2)*.075)
+ for(let j=0;j<6;j++){
+ let p=j*75-215,f=j%2?a:ink;c.globalAlpha=.35+j*.11
+ switch(n){
+ case 0:case 6:case 9:case 13:case 16:disk(0,n===0?90:0,271-j*41,f);break
+ case 4:case 10:case 12:case 19:box(p,200-(j+1)*68,65,(j+1)*68,8,f);break
+ case 3:case 5:case 8:case 11:case 15:case 18:case 23:case 24:case 25:box(-238+j*14,-225+j*37,400,297,26,f);box(-203+j*14,-180+j*37,160,14,6,paper);break
+ case 7:case 20:case 21:disk(p,145*Math.sin(n+j),25+j*13,f);break
+ default:c.rotate(.22);box(-240,p,480,59,4,f)
+ }}
+}
+c.restore()
+if(!mini&&portrait){let r=unit*.32;c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();let scale=2*r/Math.min(portrait.width,portrait.height);c.translate(x,y);c.scale(scale,scale);c.drawImage(portrait,-portrait.width/2,-portrait.height/2);c.restore()}
+let L=s?w/2-h*.43:w*.065,M=s?h*.86:v?w*.87:w*.51,T=s?h*.21:v?h*.235:h*.48,F=Math.min(M*.24,h*(v?.104:s?.14:.235)),label=mini?id(n):$('tag').value
+if(label){box(L,T-F*1.15,M*.44,F*.36,F*.18,a);text(label,L+M*.03,T-F*.97,F*.22,M*.38,paper)}
+text(mini?name:$('title').value,L,T,F,M,ink,900)
+text(mini?'COVER  /  '+id(n):$('sub').value,L,T+F*.88,F*.272,M,ink,500)
+}
+function render(){
+let k=$('ratio').selectedIndex,[w,h]=sizes[k],wide=w>h,cv=$('cover'),[name,scene,bg,ac]=recipes[current]
+$('square').hidden=!wide;$('safe').disabled=!wide;draw(cv,current)
+if(crop&&wide){let tmp=document.createElement('canvas');tmp.width=tmp.height=h;tmp.getContext('2d').drawImage(cv,(h-w)/2,0);cv.width=h;cv.getContext('2d').drawImage(tmp,0,0)}
+$('square').textContent=crop?'返回横图':'查看方卡'
+$('status').textContent=id(current)+' · '+cv.width+' × '+cv.height
+$('prompt').value=[name,scene,'底色 #'+bg+'，强调色 #'+ac,$('ratio').selectedOptions[0].textContent,wide?($('safe').checked?'重要信息放在中央40%宽度内':'左侧文字，右侧主景'):'上方标题，主体置于下方，留出底边',...['title','sub','tag'].map((key,i)=>$(key).value?['标题','副题','栏目'][i]+'「'+$(key).value+'」':''),portrait?'以另附人物为参考，统一光影与质感':'不出现人物，用物件传达主题','不要额外文字或标志'].filter(Boolean).join('。')
+Array.from(document.querySelector('article').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
+}
+recipes.forEach(([name],n)=>{let btn=document.createElement('button'),cv=document.createElement('canvas');draw(cv,n,true);btn.append(cv,id(n)+' · '+name);btn.onclick=()=>{current=n;crop=false;render();$('view').scrollIntoView({block:'center'})};document.querySelector('article').append(btn)})
+for(let key of ['title','sub','tag','ratio','safe'])$(key).oninput=()=>{crop=false;render()}
+$('square').onclick=()=>{crop=!crop;render()}
+$('clear').onclick=()=>{serial++;portrait=null;$('file').value='';render()}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let seq=++serial;try{let img=await createImageBitmap(f,{imageOrientation:'from-image'});if(seq===serial){portrait=img;render()}}catch{$('status').textContent='请换用有效的 PNG 或 JPEG'}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='已复制'}catch{$('prompt').select();$('status').textContent='请手动复制选中文字'}}
+$('save').onclick=()=>{let link=document.createElement('a');link.download=id(current)+'-'+$('cover').width+'x'+$('cover').height+'.png';link.href=$('cover').toDataURL();link.click()}
+render()
+</script></html>
