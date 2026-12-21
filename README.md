@@ -11,7 +11,7 @@
   <img width="49%" src="docs/S26.webp" alt="S26 深色应用视窗">
 </p>
 
-**[下载完整安装包](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/releases/latest/download/ip-cover-studio.zip)**　·　[备用 ZIP](https://github.com/pengguoyong2-sketch/ip-cover-studio-reader/archive/refs/heads/main.zip)
+**[下载完整安装包](https://github.com/pengguoyong2-sketch/ip-cover-studio/releases/latest/download/ip-cover-studio.zip)**　·　[备用 ZIP](https://github.com/pengguoyong2-sketch/ip-cover-studio/archive/refs/heads/main.zip)
 
 解压后打开 **gallery.html**。不用登录就能比较 26 张 AI 样图，选方向、改文案、复制网页提示词或 Agent 指令。在支持 SKILL.md 的客户端导入整个 ip-cover-studio 文件夹即可使用。不同版本不要同名同时启用。
 
